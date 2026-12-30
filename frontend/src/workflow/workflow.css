@@ -1,0 +1,453 @@
+.workflow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--paper);
+}
+
+/* Slim 42px secondary context toolbar */
+.pipeline {
+  flex: none;
+  padding: 6px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.pipeline fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+.pipeline fieldset[hidden] { display: none; }
+.pipeline fieldset > span { margin-right: auto; }
+.pipeline .toolbar-spacer { margin-right: auto; }
+.pipeline a { padding: 6px 8px; font-size: 0.86rem; }
+
+.workflow input,
+.workflow select {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  padding: 6px 9px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  color: var(--ink);
+  background: #ffffff;
+}
+.pipeline label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.pipeline .inline-engine {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.pipeline .inline-engine select {
+  width: auto;
+  max-width: 280px;
+  padding: 4px 8px;
+  font-size: 0.83rem;
+}
+
+.feedback {
+  overflow-wrap: anywhere;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.feedback[role=alert],
+.field-error,
+.wire-error {
+  color: var(--err);
+  overflow-wrap: anywhere;
+  font-size: 0.83rem;
+}
+.wire-error {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* Full-bleed DAG workspace */
+.editor {
+  flex: 1;
+  display: flex;
+  min-height: max(420px, calc(100dvh - 104px));
+  min-width: 0;
+  position: relative;
+}
+
+.canvas {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  background: var(--paper);
+  --xy-edge-stroke: #6f8287;
+  --xy-edge-stroke-width: 1.8;
+  --xy-edge-stroke-selected: var(--accent);
+}
+.canvas .react-flow {
+  color-scheme: light;
+  background: var(--paper);
+}
+
+/* Floating bottom-left Add Stage drawer */
+.palette-float {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.palette-float > * { pointer-events: auto; }
+.palette-triggers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.palette-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.palette-trigger:hover:enabled {
+  background: #ffffff;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.palette-drawer {
+  width: min(260px, calc(100vw - 32px));
+  max-height: min(360px, 55dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.palette-drawer button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  color: var(--ink);
+  font-weight: 450;
+  font-size: 0.86rem;
+}
+.palette-drawer button:hover:enabled { background: var(--accent-tint); color: var(--accent); }
+.palette-drawer a {
+  padding: 8px 10px;
+  border-top: 1px solid var(--line-subtle);
+  margin-top: 4px;
+  font-size: 0.83rem;
+}
+.palette-drawer svg,
+.stage-title svg { flex: none; color: var(--muted); }
+
+/* Keep React Flow controls tucked cleanly at bottom-right away from Add Stage */
+.canvas .react-flow__controls {
+  box-shadow: none;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  overflow: hidden;
+  left: auto;
+  right: 16px;
+  bottom: 32px;
+}
+.canvas .react-flow__attribution a {
+  color: #334155;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 4px;
+}
+.canvas .react-flow__controls-button {
+  background: var(--surface);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 4px;
+  color: var(--ink);
+}
+.canvas .react-flow__controls-button:last-child { border-bottom: 0; }
+.canvas .react-flow__controls-button:hover { background: var(--surface-muted); }
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.arrange {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 0.83rem;
+  padding: 6px 10px;
+}
+.arrange:hover:enabled { border-color: var(--accent); color: var(--accent); }
+
+/* Calm DAG Stage Nodes */
+.stage {
+  width: 214px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  transition: opacity 120ms ease, border-color 120ms ease;
+}
+.stage[data-dragging=true][data-has-match=false] {
+  opacity: 0.36;
+}
+.stage[data-dragging=true][data-has-match=true] {
+  border-color: var(--accent);
+}
+.react-flow__node:focus-visible .stage {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+.react-flow__edge:focus-visible .react-flow__edge-path {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+}
+.selected .stage {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.stage-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 5px 5px 0 0;
+}
+.selected .stage-title { background: var(--accent-tint); }
+.stage-title strong { font-size: 0.87rem; color: var(--ink); font-weight: 600; }
+@media (min-width: 901px) {
+  .workspace .stage-title strong { font-size: 16px; }
+  .workspace .stage small, .workspace .port b { font-size: 13px; }
+}
+.stage small { display: block; font-size: 0.76rem; color: var(--muted); }
+
+.port,
+.stage-value {
+  position: relative;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line-subtle);
+  font-size: 0.82rem;
+}
+.port b { display: block; color: var(--accent); font-size: 0.76rem; font-weight: 500; }
+.output { text-align: right; }
+.stage-value { color: var(--muted); font-size: 0.79rem; }
+
+.port .react-flow__handle {
+  width: 11px;
+  height: 11px;
+  background: var(--surface);
+  border: 2px solid #6f8287;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.port .react-flow__handle:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* Calm drag highlighting: teal glow for compatible targets, quiet dimming for incompatible */
+.port[data-match=true] {
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+.port[data-match=true] .react-flow__handle {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(15, 107, 110, 0.2);
+}
+.port[data-match=false] {
+  opacity: 0.4;
+}
+.port-hint-match {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.invalid .stage,
+.workflow [aria-invalid=true] { border-color: var(--err); }
+
+/* Docked right StageInspector */
+.stage-inspector {
+  flex: none;
+  width: 320px;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.inspector-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inspector-head h3 { font-size: 1rem; margin: 0; }
+.inspector-head .close-btn {
+  padding: 4px 6px;
+  color: var(--muted);
+  margin: -4px -4px 0 0;
+}
+.inspector-head .close-btn:hover:enabled { color: var(--ink); }
+
+.stage-inspector label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+  min-width: 0;
+}
+.stage-inspector input,
+.stage-inspector select { width: 100%; }
+.stage-inspector small { font-weight: 400; font-size: 0.79rem; }
+
+.binding {
+  border-top: 1px solid var(--line-subtle);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.binding strong { font-size: 0.86rem; color: var(--ink); }
+.binding .destination {
+  display: block;
+  text-align: left;
+  padding: 3px 0;
+  font-size: 0.82rem;
+}
+
+.neighbors {
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.neighbors button {
+  display: block;
+  text-align: left;
+  padding: 4px 6px;
+  font-size: 0.82rem;
+}
+
+.stage-inspector .remove-stage {
+  margin-top: auto;
+  width: 100%;
+}
+
+.stage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.stage-list li {
+  border-top: 1px solid var(--line-subtle);
+}
+.stage-list li:first-child { border-top: 0; }
+.stage-list button,
+.stage-list li > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 8px;
+  color: var(--ink);
+  font-weight: 450;
+  font-size: 0.85rem;
+}
+.stage-list small { display: block; font-weight: 400; }
+
+.workflow details.raw-draft {
+  border-top: 1px solid var(--line);
+  padding: 8px 18px;
+  background: var(--surface);
+}
+.workflow summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.workflow pre {
+  overflow: auto;
+  max-height: 260px;
+  background: var(--paper);
+  padding: 10px;
+  border-radius: var(--control-radius);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 860px) {
+  .editor {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .canvas {
+    height: max(300px, 50dvh);
+    flex: none;
+  }
+  .stage-inspector {
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    max-height: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .pipeline { padding: 6px 10px; }
+  .pipeline fieldset { gap: 6px; }
+  .palette-float { left: 10px; bottom: 10px; }
+  .canvas .react-flow__controls { right: 10px; bottom: 32px; }
+}

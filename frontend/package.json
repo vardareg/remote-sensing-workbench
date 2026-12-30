@@ -1,0 +1,46 @@
+{
+  "name": "iyte-grad-platform-web",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint .",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:acceptance": "node e2e/acceptance.mjs",
+    "test:activity": "node e2e/activity.mjs",
+    "test:guided": "node e2e/guided.mjs",
+    "test:gallery": "node e2e/gallery.mjs",
+    "test:project": "node e2e/project.mjs && npm run test:deletion",
+    "test:deletion": "node e2e/deletion.mjs",
+    "test:results": "node e2e/results.mjs",
+    "test:touch": "node e2e/touch.mjs",
+    "test:workspace": "node e2e/workspace.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/ibm-plex-sans": "^6.0.0",
+    "@xyflow/react": "13.1.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.4",
+    "axe-core": "4.14.0",
+    "oxlint": "1.75.0",
+    "playwright": "1.64.1",
+    "typescript": "6.0.2",
+    "vite": "8.1.7",
+    "vitest": "4.1.12"
+  }
+}

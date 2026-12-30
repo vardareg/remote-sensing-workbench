@@ -1,0 +1,83 @@
+{
+  "id": "raster",
+  "revision": 2,
+  "name": "Analyze raster",
+  "parameters": {"label": "İzmir"},
+  "stages": [
+    {
+      "id": "ingest",
+      "category": "DATA_INGESTOR",
+      "reference": {"kind": "plugin", "id": {"value": "generic-geotiff-ingestor"}},
+      "parameters": {}
+    },
+    {
+      "id": "prepare",
+      "category": "PROCESSING_ENGINE",
+      "reference": {"kind": "capability", "id": {"value": "raster.prepare"}},
+      "parameters": {}
+    },
+    {
+      "id": "vegetation",
+      "category": "ANALYSIS_TOOL",
+      "reference": {"kind": "plugin", "id": {"value": "ndvi"}},
+      "parameters": {}
+    },
+    {
+      "id": "water",
+      "category": "ANALYSIS_TOOL",
+      "reference": {"kind": "plugin", "id": {"value": "ndwi"}},
+      "parameters": {}
+    },
+    {
+      "id": "pixel",
+      "category": "ANALYSIS_TOOL",
+      "reference": {"kind": "plugin", "id": {"value": "profile"}},
+      "parameters": {"x": 2, "y": 1}
+    },
+    {
+      "id": "collect",
+      "category": "ANALYSIS_TOOL",
+      "reference": {"kind": "plugin", "id": {"value": "join"}},
+      "parameters": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "source",
+      "source": {"stageId": "ingest", "portName": "sourceRaster"},
+      "target": {"stageId": "prepare", "portName": "sourceRaster"}
+    },
+    {
+      "id": "toVegetation",
+      "source": {"stageId": "prepare", "portName": "preparedRaster"},
+      "target": {"stageId": "vegetation", "portName": "raster"}
+    },
+    {
+      "id": "toWater",
+      "source": {"stageId": "prepare", "portName": "preparedRaster"},
+      "target": {"stageId": "water", "portName": "raster"}
+    },
+    {
+      "id": "toPixel",
+      "source": {"stageId": "prepare", "portName": "preparedRaster"},
+      "target": {"stageId": "pixel", "portName": "raster"}
+    },
+    {
+      "id": "ndvi",
+      "source": {"stageId": "vegetation", "portName": "result"},
+      "target": {"stageId": "collect", "portName": "ndvi"}
+    },
+    {
+      "id": "ndwi",
+      "source": {"stageId": "water", "portName": "result"},
+      "target": {"stageId": "collect", "portName": "ndwi"}
+    },
+    {
+      "id": "profile",
+      "source": {"stageId": "pixel", "portName": "result"},
+      "target": {"stageId": "collect", "portName": "profile"}
+    }
+  ],
+  "inputs": [{"name": "image", "type": "UPLOADED_GEOTIFF", "target": {"stageId": "ingest", "portName": "upload"}}],
+  "results": [{"name": "analysis", "type": "RESULT_BUNDLE", "source": {"stageId": "collect", "portName": "bundle"}}]
+}

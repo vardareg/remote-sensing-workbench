@@ -1,0 +1,41 @@
+{
+  "id": "raster",
+  "revision": 1,
+  "name": "Prepare raster",
+  "parameters": {},
+  "stages": [
+    {
+      "id": "ingest",
+      "category": "DATA_INGESTOR",
+      "reference": { "kind": "plugin", "id": { "value": "generic-geotiff-ingestor" } },
+      "parameters": {}
+    },
+    {
+      "id": "prepare",
+      "category": "PROCESSING_ENGINE",
+      "reference": { "kind": "capability", "id": { "value": "raster.prepare" } },
+      "parameters": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "source",
+      "source": { "stageId": "ingest", "portName": "sourceRaster" },
+      "target": { "stageId": "prepare", "portName": "sourceRaster" }
+    }
+  ],
+  "inputs": [
+    {
+      "name": "image",
+      "type": "UPLOADED_GEOTIFF",
+      "target": { "stageId": "ingest", "portName": "upload" }
+    }
+  ],
+  "results": [
+    {
+      "name": "prepared",
+      "type": "PREPARED_RASTER",
+      "source": { "stageId": "prepare", "portName": "preparedRaster" }
+    }
+  ]
+}

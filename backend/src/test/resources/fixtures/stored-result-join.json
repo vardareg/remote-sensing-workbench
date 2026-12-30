@@ -1,0 +1,151 @@
+{
+  "binding" : {
+    "definition" : {
+      "id" : "preserved",
+      "revision" : 1,
+      "name" : "Stored bundle",
+      "parameters" : { },
+      "stages" : [ {
+        "id" : "join",
+        "category" : "ANALYSIS_TOOL",
+        "reference" : {
+          "kind" : "plugin",
+          "id" : {
+            "value" : "result-join"
+          }
+        },
+        "parameters" : { }
+      } ],
+      "edges" : [ ],
+      "inputs" : [ {
+        "name" : "ndvi",
+        "type" : "DERIVED_RASTER",
+        "target" : {
+          "stageId" : "join",
+          "portName" : "ndvi"
+        }
+      }, {
+        "name" : "ndwi",
+        "type" : "DERIVED_RASTER",
+        "target" : {
+          "stageId" : "join",
+          "portName" : "ndwi"
+        }
+      }, {
+        "name" : "profile",
+        "type" : "SPECTRAL_PROFILE",
+        "target" : {
+          "stageId" : "join",
+          "portName" : "profile"
+        }
+      } ],
+      "results" : [ {
+        "name" : "analysis",
+        "type" : "RESULT_BUNDLE",
+        "source" : {
+          "stageId" : "join",
+          "portName" : "bundle"
+        }
+      } ]
+    },
+    "inputs" : {
+      "profile" : {
+        "artifactId" : {
+          "value" : "00000000-0000-0000-0000-000000000003"
+        },
+        "type" : "SPECTRAL_PROFILE",
+        "mediaType" : "application/json",
+        "sizeBytes" : 303,
+        "digestAlgorithm" : "SHA-256",
+        "digest" : "0303030303030303030303030303030303030303030303030303030303030303",
+        "metadata" : {
+          "preparedRasterId" : "00000000-0000-0000-0000-000000000004"
+        }
+      },
+      "ndwi" : {
+        "artifactId" : {
+          "value" : "00000000-0000-0000-0000-000000000002"
+        },
+        "type" : "DERIVED_RASTER",
+        "mediaType" : "image/tiff",
+        "sizeBytes" : 302,
+        "digestAlgorithm" : "SHA-256",
+        "digest" : "0202020202020202020202020202020202020202020202020202020202020202",
+        "metadata" : {
+          "sampleType" : "float32",
+          "operation" : "NDWI"
+        }
+      },
+      "ndvi" : {
+        "artifactId" : {
+          "value" : "00000000-0000-0000-0000-000000000001"
+        },
+        "type" : "DERIVED_RASTER",
+        "mediaType" : "image/tiff",
+        "sizeBytes" : 301,
+        "digestAlgorithm" : "SHA-256",
+        "digest" : "0101010101010101010101010101010101010101010101010101010101010101",
+        "metadata" : {
+          "sampleType" : "float32",
+          "operation" : "NDVI"
+        }
+      }
+    },
+    "stages" : {
+      "join" : {
+        "plugin" : {
+          "value" : "result-join"
+        },
+        "version" : {
+          "value" : "1.0.0"
+        },
+        "parameters" : { },
+        "provenance" : { }
+      }
+    },
+    "engine" : null
+  },
+  "manifest" : {
+    "ndvi" : {
+      "artifactId" : {
+        "value" : "00000000-0000-0000-0000-000000000001"
+      },
+      "type" : "DERIVED_RASTER",
+      "mediaType" : "image/tiff",
+      "sizeBytes" : 301,
+      "digestAlgorithm" : "SHA-256",
+      "digest" : "0101010101010101010101010101010101010101010101010101010101010101",
+      "metadata" : {
+        "sampleType" : "float32",
+        "operation" : "NDVI"
+      }
+    },
+    "ndwi" : {
+      "artifactId" : {
+        "value" : "00000000-0000-0000-0000-000000000002"
+      },
+      "type" : "DERIVED_RASTER",
+      "mediaType" : "image/tiff",
+      "sizeBytes" : 302,
+      "digestAlgorithm" : "SHA-256",
+      "digest" : "0202020202020202020202020202020202020202020202020202020202020202",
+      "metadata" : {
+        "sampleType" : "float32",
+        "operation" : "NDWI"
+      }
+    },
+    "profile" : {
+      "artifactId" : {
+        "value" : "00000000-0000-0000-0000-000000000003"
+      },
+      "type" : "SPECTRAL_PROFILE",
+      "mediaType" : "application/json",
+      "sizeBytes" : 303,
+      "digestAlgorithm" : "SHA-256",
+      "digest" : "0303030303030303030303030303030303030303030303030303030303030303",
+      "metadata" : {
+        "preparedRasterId" : "00000000-0000-0000-0000-000000000004"
+      }
+    }
+  }
+}

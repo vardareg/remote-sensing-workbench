@@ -1,0 +1,123 @@
+.project-results-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.job-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  flex-wrap: wrap;
+}
+.job-overview {
+  padding: 14px 16px;
+  background: var(--paper);
+  border-radius: var(--control-radius);
+  margin-top: 10px;
+}
+
+.job-heading strong,
+.state-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.job-heading strong {
+  border-radius: 4px;
+  padding: 3px 8px;
+  background: var(--surface);
+}
+.FAILED { color: var(--err); }
+.SUCCEEDED { color: var(--ok); }
+.RUNNING { color: var(--accent); }
+:is(.QUEUED, .PENDING, .SKIPPED) { color: var(--muted); }
+.job-heading .SUCCEEDED { background: var(--ok-tint); }
+.job-heading .RUNNING { background: var(--accent-tint); }
+.job-heading .FAILED,
+.job-failure { background: var(--err-tint); }
+
+.job-failure {
+  border-left: 3px solid var(--err);
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+}
+
+.job-progress,
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  font-variant-numeric: tabular-nums;
+}
+.job-progress { margin-top: 12px; font-weight: 500; }
+.progress { white-space: nowrap; gap: 8px; }
+.progress progress { width: 84px; height: 8px; accent-color: var(--accent); }
+.job-progress .progress { flex: 1; }
+.job-progress progress { width: 100%; height: 10px; }
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-block: 14px;
+  gap: 12px;
+}
+.times dt { margin: 0 0 2px; font-size: 0.8rem; }
+.run-summary-panel time {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-size: 0.84rem;
+}
+.run-summary-panel time span { color: var(--muted); }
+
+.stage-table table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.stage-table caption { text-align: left; padding: 10px 0; font-weight: 600; }
+.stage-table th,
+.stage-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+.stage-table thead { background: var(--paper); color: var(--muted); }
+.stage-table th { font-weight: 600; }
+.stage-table small { display: block; font-weight: 400; max-width: 32ch; }
+.stage-table tr:has(.RUNNING) { background: var(--accent-tint); }
+.stage-table tr:has(.FAILED) { background: var(--err-tint); }
+.stage-table td time span { display: block; font-size: 0.78rem; }
+
+@media (max-width: 960px) {
+  .times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-table :is(table, tbody, caption) { display: block; }
+  .stage-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stage-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    padding: 12px 4px;
+  }
+  .stage-table th,
+  .stage-table td { border: none; padding: 0; }
+  .stage-table th { grid-column: span 2; }
+  .stage-table td:nth-child(3) { grid-column: 1 / -1; }
+  .stage-table td:nth-child(2):has(small) { grid-column: 1 / -1; }
+  .stage-table td[data-time]::before { content: attr(data-time); display: block; color: var(--muted); font-size: 0.76rem; }
+  .stage-table progress { width: 100%; }
+}
+
+@media (max-width: 620px) {
+  .job-progress { display: grid; gap: 4px; }
+}

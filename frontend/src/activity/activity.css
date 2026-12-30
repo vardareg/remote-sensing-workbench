@@ -1,0 +1,195 @@
+.activity-sheet {
+  width: 100%;
+  padding: clamp(18px, 2.5vw, 32px) clamp(16px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activity-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.activity-header h2 { font-size: 1.25rem; margin: 0; }
+.activity-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.activity-filters {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.activity-filters button {
+  border: 0;
+  border-radius: 0;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.activity-filters button + button { border-left: 1px solid var(--line); }
+.activity-filters button[aria-pressed=true] {
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.version-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.version-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  overflow: hidden;
+}
+
+.version-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: #f0f4f3;
+  border-bottom: 1px solid var(--line);
+}
+.version-head h3 { font-size: 0.96rem; margin: 0; }
+.version-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.version-runs {
+  display: flex;
+  flex-direction: column;
+}
+.run-row {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 16px;
+}
+.run-row + .run-row { border-top: 1px solid var(--line-subtle); }
+.run-row time { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+.run-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.run-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.state-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--muted);
+}
+.state-pill.SUCCEEDED { background: var(--ok-tint); color: var(--ok); }
+.state-pill.FAILED { background: var(--err-tint); color: var(--err); }
+.state-pill.RUNNING { background: var(--accent-tint); color: var(--accent); }
+
+.state-inline.SUCCEEDED { color: var(--ok); }
+.state-inline.FAILED { color: var(--err); }
+.state-inline.RUNNING { color: var(--accent); }
+
+.failure-text {
+  color: var(--err);
+  font-size: 0.82rem;
+  margin: 2px 0 0;
+}
+
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.event-actions a {
+  padding: 6px 8px;
+  font-size: 0.84rem;
+}
+
+.version-empty-runs {
+  padding: 12px 16px;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.change-list {
+  display: flex;
+  flex-direction: column;
+}
+.change-row {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 16px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.change-row + .change-row { border-top: 1px solid var(--line-subtle); }
+
+.run-summary-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  padding: 12px 16px;
+}
+.run-summary-panel summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.restore-dialog {
+  width: min(440px, 94vw);
+  overscroll-behavior: contain;
+}
+.restore-dialog .restore-actions button { width: auto; white-space: nowrap; flex: none; }
+@media (max-width: 380px) {
+  .restore-actions { flex-direction: column; }
+}
+.restore-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .run-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .change-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

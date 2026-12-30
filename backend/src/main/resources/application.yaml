@@ -1,0 +1,51 @@
+server:
+  address: ${IYTE_BIND_ADDRESS:127.0.0.1}
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain
+
+spring:
+  application:
+    name: iyte-grad-platform
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 2MB
+  datasource:
+    url: ${IYTE_DB_URL:jdbc:postgresql://127.0.0.1:15432/iyte_grad}
+    username: ${IYTE_DB_USER:iyte}
+    password: ${IYTE_DB_PASSWORD:iyte_dev_password}
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  info:
+    env:
+      enabled: true
+
+info:
+  application:
+    name: ${spring.application.name}
+    phase: R9_PROJECT_WORKSPACE
+
+iyte:
+  gdal:
+    bin: ${IYTE_GDAL_BIN:/usr/bin}
+    timeout: ${IYTE_GDAL_TIMEOUT:120s}
+  products:
+    max-bytes: ${IYTE_PRODUCT_MAX_BYTES:1610612736}
+    members: ${IYTE_PRODUCT_MEMBERS:128}
+    expanded-bytes: ${IYTE_PRODUCT_EXPANDED_BYTES:1610612736}
+    reserve-bytes: ${IYTE_PRODUCT_RESERVE_BYTES:536870912}
+  artifacts:
+    root: ${IYTE_ARTIFACT_ROOT:./var/artifacts}
+  execution:
+    default-provider: mock-engine
+    workers: 2
+    queue-capacity: 8
+  mock-engine:
+    delay-ms: 0

@@ -1,0 +1,161 @@
+[
+  {
+    "definition": {
+      "id": "raster",
+      "revision": 1,
+      "name": "Prepare raster",
+      "parameters": {},
+      "stages": [
+        {
+          "id": "ingest",
+          "category": "DATA_INGESTOR",
+          "reference": {"kind": "plugin", "id": {"value": "generic-geotiff-ingestor"}},
+          "parameters": {}
+        },
+        {
+          "id": "prepare",
+          "category": "PROCESSING_ENGINE",
+          "reference": {"kind": "capability", "id": {"value": "raster.prepare"}},
+          "parameters": {}
+        }
+      ],
+      "edges": [],
+      "inputs": [{"name": "image", "type": "UPLOADED_GEOTIFF", "target": {"stageId": "ingest", "portName": "upload"}}],
+      "results": [
+        {
+          "name": "prepared",
+          "type": "PREPARED_RASTER",
+          "source": {"stageId": "prepare", "portName": "preparedRaster"}
+        }
+      ]
+    },
+    "issues": [
+      {"code": "MISSING_BINDING", "location": "stages/prepare/ports/sourceRaster"},
+      {"code": "UNUSED_STAGE", "location": "stages/ingest"},
+      {"code": "UNREACHABLE_STAGE", "location": "stages/prepare"}
+    ]
+  },
+  {
+    "definition": {
+      "id": "raster",
+      "revision": 1,
+      "name": "Prepare raster",
+      "parameters": {},
+      "stages": [
+        {
+          "id": "ingest",
+          "category": "DATA_INGESTOR",
+          "reference": {"kind": "plugin", "id": {"value": "generic-geotiff-ingestor"}},
+          "parameters": {}
+        },
+        {
+          "id": "prepare",
+          "category": "PROCESSING_ENGINE",
+          "reference": {"kind": "capability", "id": {"value": "raster.prepare"}},
+          "parameters": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "source",
+          "source": {"stageId": "ingest", "portName": "sourceRaster"},
+          "target": {"stageId": "prepare", "portName": "sourceRaster"}
+        },
+        {
+          "id": "back",
+          "source": {"stageId": "prepare", "portName": "preparedRaster"},
+          "target": {"stageId": "ingest", "portName": "upload"}
+        }
+      ],
+      "inputs": [{"name": "image", "type": "UPLOADED_GEOTIFF", "target": {"stageId": "ingest", "portName": "upload"}}],
+      "results": [
+        {
+          "name": "prepared",
+          "type": "PREPARED_RASTER",
+          "source": {"stageId": "prepare", "portName": "preparedRaster"}
+        }
+      ]
+    },
+    "issues": [
+      {"code": "MULTIPLE_BINDINGS", "location": "edges/back/target"},
+      {"code": "TYPE_MISMATCH", "location": "edges/back"},
+      {"code": "CYCLE", "location": "edges/back"}
+    ]
+  },
+  {
+    "definition": {
+      "id": "raster",
+      "revision": 1,
+      "name": "Prepare raster",
+      "parameters": {},
+      "stages": [
+        {
+          "id": "ingest",
+          "category": "DATA_INGESTOR",
+          "reference": {"kind": "plugin", "id": {"value": "missing-ingestor"}},
+          "parameters": {}
+        },
+        {
+          "id": "prepare",
+          "category": "PROCESSING_ENGINE",
+          "reference": {"kind": "capability", "id": {"value": "raster.prepare"}},
+          "parameters": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "source",
+          "source": {"stageId": "ingest", "portName": "sourceRaster"},
+          "target": {"stageId": "prepare", "portName": "sourceRaster"}
+        }
+      ],
+      "inputs": [{"name": "image", "type": "UPLOADED_GEOTIFF", "target": {"stageId": "ingest", "portName": "upload"}}],
+      "results": [
+        {
+          "name": "prepared",
+          "type": "PREPARED_RASTER",
+          "source": {"stageId": "prepare", "portName": "preparedRaster"}
+        }
+      ]
+    },
+    "issues": [{"code": "MISSING_PLUGIN", "location": "stages/ingest"}]
+  },
+  {
+    "definition": {
+      "id": "raster",
+      "revision": 1,
+      "name": "Prepare raster",
+      "parameters": {},
+      "stages": [
+        {
+          "id": "ingest",
+          "category": "DATA_INGESTOR",
+          "reference": {"kind": "plugin", "id": {"value": "generic-geotiff-ingestor"}},
+          "parameters": {}
+        },
+        {
+          "id": "prepare",
+          "category": "PROCESSING_ENGINE",
+          "reference": {"kind": "capability", "id": {"value": "raster.prepare"}},
+          "parameters": {"provider": "custom"}
+        }
+      ],
+      "edges": [
+        {
+          "id": "source",
+          "source": {"stageId": "ingest", "portName": "sourceRaster"},
+          "target": {"stageId": "prepare", "portName": "sourceRaster"}
+        }
+      ],
+      "inputs": [{"name": "image", "type": "UPLOADED_GEOTIFF", "target": {"stageId": "ingest", "portName": "upload"}}],
+      "results": [
+        {
+          "name": "prepared",
+          "type": "PREPARED_RASTER",
+          "source": {"stageId": "prepare", "portName": "preparedRaster"}
+        }
+      ]
+    },
+    "issues": [{"code": "INVALID_PARAMETER", "location": "stages/prepare/parameters/provider"}]
+  }
+]
