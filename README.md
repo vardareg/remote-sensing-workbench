@@ -8,7 +8,7 @@ Compare satellite images from two dates, map changes in vegetation and inspect t
 
 *Urla, Türkiye · Sentinel-2B · 26 May and 15 June 2025. Contains modified Copernicus Sentinel data 2025.*
 
-[Quick start](#quick-start) · [Try the demo](#try-the-demo) · [Use satellite imagery](#use-satellite-imagery) · [Architecture](#architecture) · [Tests](#tests)
+[Quick start](#quick-start) · [Try the demo](#try-the-demo) · [Download Urla imagery](#download-urla-imagery) · [Use satellite imagery](#use-satellite-imagery) · [Architecture](#architecture) · [Tests](#tests)
 
 ## Quick start
 
@@ -60,6 +60,19 @@ The default Mock engine preserves the sample values. At column 2, row 1 the gree
 
 This synthetic raster makes the arithmetic easy to check. The Urla example above uses separate satellite acquisitions.
 
+## Download Urla imagery
+
+To try one scene, download the **[15 June Sentinel-2B ZIP](https://github.com/vardareg/remote-sensing-workbench/releases/download/demo-urla-2025/S2B_MSIL2A_20250615T085559_N0511_R007_T35SMC_20250615T101538.zip)**. To compare dates, download both files in one row. Keep each archive intact. The files are hosted on [GitHub Releases](https://github.com/vardareg/remote-sensing-workbench/releases/tag/demo-urla-2025) and are separate from the source checkout.
+
+| Urla, Türkiye · 2025 | Earlier image | Later image |
+| --- | --- | --- |
+| Sentinel-2B · tile 35SMC | [26 May · ZIP · 1.09 GB](https://github.com/vardareg/remote-sensing-workbench/releases/download/demo-urla-2025/S2B_MSIL2A_20250526T085559_N0511_R007_T35SMC_20250526T112954.zip) | [15 June · ZIP · 1.06 GB](https://github.com/vardareg/remote-sensing-workbench/releases/download/demo-urla-2025/S2B_MSIL2A_20250615T085559_N0511_R007_T35SMC_20250615T101538.zip) |
+| Landsat · path 181, row 033 | [Landsat 8 · 8 Sep · TAR · 923 MB](https://github.com/vardareg/remote-sensing-workbench/releases/download/demo-urla-2025/LC08_L2SP_181033_20250908_20250919_02_T1.tar) | [Landsat 9 · 16 Sep · TAR · 863 MB](https://github.com/vardareg/remote-sensing-workbench/releases/download/demo-urla-2025/LC09_L2SP_181033_20250916_20250917_02_T1.tar) |
+
+[Two-page field guide](https://github.com/vardareg/remote-sensing-workbench/releases/download/demo-urla-2025/Demo-Guide.pdf) · [Data sources](https://github.com/vardareg/remote-sensing-workbench/releases/download/demo-urla-2025/DATA-SOURCES.md) · [SHA-256 checksums](https://github.com/vardareg/remote-sensing-workbench/releases/download/demo-urla-2025/SHA256SUMS)
+
+Copernicus Sentinel data 2025. Landsat imagery courtesy of the U.S. Geological Survey.
+
 ## Use satellite imagery
 
 Install GDAL 3.13 with `gdalinfo`, `gdal_translate`, `gdalwarp` and the relevant raster drivers, including JP2OpenJPEG for Sentinel-2. If the executables are outside `/usr/bin`, set `IYTE_GDAL_BIN` to their directory before starting the backend.
@@ -69,9 +82,10 @@ Install GDAL 3.13 with `gdalinfo`, `gdal_translate`, `gdalwarp` and the relevant
 | Sentinel-2 L2A | Original single-tile compact SAFE ZIP | 10 or 20 m |
 | Landsat 8 or 9 | Original Collection 2 Level-2 TAR | 30 m |
 
-1. Open **Data Library → Upload → Choose a satellite package** and keep the tab open during transfer. Use your own archive. Allow disk space for the original, the prepared area and the results.
-2. Once inspection finishes, start an analysis project. Select a small rectangle over the scene and run NDVI with the Lightweight engine.
-3. To compare dates, import a compatible second acquisition covering the same area. Use the same extent and index for both dates. In **Results → Compare**, drag the divider and inspect a point on both layers. Check the quality masks before interpreting a difference.
+1. Open **Data Library → Upload → Choose a satellite package** and keep the tab open during transfer. Choose an [Urla archive](#download-urla-imagery) or your own file. Allow disk space for the original, the prepared area and the results.
+2. Wait for **Package ready**. For a comparison, upload the second archive too. Select **Start analysis project**. For a pair, start with the earlier image and use **Add second date** to choose the later one.
+3. For the Urla examples, select **Region** and enter **West 465320**, **South 4238420**, **East 471320**, **North 4244420** (EPSG:32635). Select **NDVI** and **NDWI**, choose **Lightweight** and run the analysis.
+4. In **Results → Compare**, drag the divider and inspect a point on both layers. Check the quality masks before interpreting a difference.
 
 Basic and Advanced share one draft. In Advanced, the two branches let you trace each index back to its source image before computing the difference.
 
